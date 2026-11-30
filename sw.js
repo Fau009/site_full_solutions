@@ -1,5 +1,5 @@
 /* Full Solutions — service worker (cache leve, offline básico) */
-const CACHE = 'fs-site-v1';
+const CACHE = 'fs-site-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -10,8 +10,9 @@ const ASSETS = [
   './contato.html',
   './css/styles.css',
   './js/main.js',
-  './logo.svg',
-  './favicon.svg',
+  './marca/simbolo-preto.png',
+  './marca/simbolo-branco.png',
+  './marca/favicon.png',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

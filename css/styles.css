@@ -1,33 +1,41 @@
 /* ============================================================
-   FullSolutions — identidade visual
-   Navy profundo + gradiente azul→cyan · acento âmbar · base clara
+   Full Solutions — identidade visual
+   Preto e branco (símbolo mão + lâmpada) · League Spartan, Josefin Slab, Manrope
+   Claro e escuro automáticos; hero, CTA e rodapé sempre pretos
    ============================================================ */
 :root {
-  /* marca */
-  --ink: #0a1628;          /* navy profundo (texto forte / fundos escuros) */
-  --ink-2: #0f1f38;
-  --brand: #2563eb;        /* azul */
-  --brand-2: #06b6d4;      /* cyan */
-  --brand-grad: linear-gradient(120deg, #2563eb 0%, #06b6d4 100%);
-  --amber: #f59e0b;        /* acento quente (CTA secundário / destaques) */
-  --amber-2: #fbbf24;
-  /* neutros */
-  --bg: #f6f8fc;
+  --black: #0c0c0c;        /* fundos sempre escuros (hero, CTA, rodapé) */
+  --ink: #0c0c0c;          /* texto forte */
+  --on-ink: #ffffff;       /* texto sobre elementos "ink" */
+  --brand: #0c0c0c;
+  --brand-2: #0c0c0c;
+  --brand-grad: linear-gradient(#0c0c0c, #0c0c0c);
+  --amber: #0c0c0c;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-soft: #eef2f9;
-  --line: #e3e9f2;
-  --text: #0f1e34;
-  --muted: #5b6b85;
-  --muted-2: #8a97ad;
-  /* efeitos */
+  --surface-soft: #f1f1f1;
+  --line: #e3e3e3;
+  --text: #1a1a1a;
+  --muted: #5e5e5e;
+  --muted-2: #8c8c8c;
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 10px 30px -12px rgba(16, 36, 70, .22);
-  --shadow-lg: 0 30px 60px -20px rgba(16, 36, 70, .35);
-  --ring: 0 0 0 4px rgba(37, 99, 235, .16);
+  --shadow: 0 10px 30px -14px rgba(0, 0, 0, .18);
+  --shadow-lg: 0 30px 60px -22px rgba(0, 0, 0, .35);
+  --ring: 0 0 0 4px rgba(0, 0, 0, .14);
   --max: 1160px;
-  --font-head: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "League Spartan", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-tag: "Josefin Slab", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ffffff; --on-ink: #0c0c0c; --brand: #ffffff; --brand-2: #ffffff;
+    --brand-grad: linear-gradient(#ffffff, #ffffff); --amber: #ffffff;
+    --bg: #0c0c0c; --surface: #151515; --surface-soft: #1c1c1c; --line: #2a2a2a;
+    --text: #e8e8e8; --muted: #a2a2a2; --muted-2: #7a7a7a;
+    --shadow: 0 10px 30px -14px rgba(0, 0, 0, .6); --ring: 0 0 0 4px rgba(255, 255, 255, .18);
+  }
 }
 
 * { box-sizing: border-box; }
@@ -257,3 +265,74 @@ html.js .reveal.in { animation: fs-rise .6s ease both; }
 /* --- Portfólio: selo "site em breve" --- */
 .work-soon { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 500; color: var(--muted); padding: 10px 2px; }
 .work-soon::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, .18); }
+
+
+/* ============================================================
+   Identidade monocromática — ajustes de componentes
+   ============================================================ */
+h1, h2, h3, h4 { letter-spacing: -.01em; }
+.eyebrow { font-family: var(--font-tag); font-weight: 700; font-size: .95rem; letter-spacing: .18em; color: var(--ink); }
+.eyebrow::before { background: var(--ink); }
+.grad-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; }
+a { color: var(--ink); }
+
+/* marca no cabeçalho / rodapé */
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) { .site-header .logo-light { display: none; } .site-header .logo-dark { display: block; } }
+.brand .logo { width: auto; height: 42px; border-radius: 0; }
+.site-footer .brand .logo { height: 38px; }
+.brand-tx { font-weight: 800; font-size: 1.3rem; }
+.brand-tx small { font-family: var(--font-tag); font-weight: 700; font-size: .62rem; letter-spacing: .16em; color: var(--muted); }
+.site-footer .brand-tx small { color: rgba(255, 255, 255, .6); }
+.site-footer .brand { color: #fff; }
+
+/* cabeçalho / navegação */
+.site-header { background: color-mix(in srgb, var(--bg) 84%, transparent); }
+.nav-links a.active { color: var(--ink); background: var(--surface-soft); }
+.nav-links a:hover { color: var(--ink); background: var(--surface-soft); }
+
+/* botões */
+.btn-primary { color: var(--on-ink); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .5); }
+.btn-primary:hover { box-shadow: 0 18px 32px -12px rgba(0, 0, 0, .55); }
+.btn-amber { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+/* superfícies sempre escuras */
+.hero, .page-hero, .cta-band { background: var(--black); color: #fff; }
+.hero::after, .cta-band::after { display: none; }
+@media (prefers-color-scheme: dark) { .hero, .page-hero { border-bottom: 1px solid var(--line); } .cta-band { border: 1px solid var(--line); } .site-footer { border-top: 1px solid var(--line); } }
+.hero .eyebrow, .page-hero .eyebrow, .cta-band .eyebrow { color: #fff; }
+.hero .eyebrow::before, .page-hero .eyebrow::before, .cta-band .eyebrow::before { background: #fff; }
+.hero .lead, .page-hero .lead, .cta-band p { color: #bdbdbd; }
+.crumbs, .crumbs a { color: #9a9a9a; }
+.hero .btn-primary, .page-hero .btn-primary, .cta-band .btn-primary, .cta-band .btn-amber { background: #fff; color: #0c0c0c; border-color: #fff; box-shadow: none; }
+.cta-band .btn-amber { background: #fff; }
+.site-footer { background: var(--black); }
+.site-footer p, .footer-col a { color: #a8a8a8; }
+.footer-bottom { color: #8a8a8a; }
+
+/* hero: painel com o logotipo */
+.hero-logo { border: 1px solid rgba(255, 255, 255, .18); border-radius: 22px; padding: clamp(22px, 4vw, 40px); display: grid; place-items: center; background: #0c0c0c; }
+.hero-logo img { width: min(100%, 360px); height: auto; }
+
+/* cards, ícones, tags */
+.card:hover { border-color: var(--ink); }
+.card .ic, .value .ic { background: var(--surface-soft); color: var(--ink); }
+.work-tags span { color: var(--ink); background: var(--surface-soft); }
+.step::before { color: var(--on-ink); }
+.checks li::after { border-color: var(--on-ink); }
+.plan.featured { border: 1.5px solid var(--ink); background: var(--surface); }
+.plan.featured .tag { color: var(--on-ink); }
+.plan .price { color: var(--ink); }
+.stat b { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--ink); }
+.split-media { background: var(--surface); }
+.contact-item .ic { color: var(--on-ink); }
+
+/* portfólio: miniaturas monocromáticas */
+.tt-fortuny { background: #0c0c0c; } .tt-clio { background: #1f1f1f; } .tt-coliseu { background: #2e2e2e; }
+.work-thumb { color: #fff; border-bottom: 1px solid var(--line); }
+.work-soon::before { box-shadow: 0 0 0 3px var(--surface-soft); }
+.mini-link { color: rgba(255, 255, 255, .55); }
+
+/* botão do menu: o estilo de link do menu não pode apagar o texto do botão */
+.nav-links .btn-primary, .nav-links .btn-primary:hover { color: var(--on-ink); background: var(--ink); }
