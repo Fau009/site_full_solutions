@@ -1,5 +1,5 @@
 /* Full Solutions — service worker (cache leve, offline básico) */
-const CACHE = 'fs-site-v2';
+const CACHE = 'fs-site-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -34,29 +34,15 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
-  // Fontes externas e navegação de rede: tenta rede, cai pro cache.
-  if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req).then((res) => {
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // Rede primeiro (sempre a versão mais nova do site); cache só como reserva offline.
+  e.respondWith(
+    fetch(req).then((res) => {
+      if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy));
-        return res;
-      }).catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
-    );
-    return;
-  }
-  // Demais assets: cache-first com atualização em segundo plano.
-  e.respondWith(
-    caches.match(req).then((cached) => {
-      const net = fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      }).catch(() => cached);
-      return cached || net;
-    })
+      }
+      return res;
+    }).catch(() => caches.match(req).then((r) => r || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
   );
 });
