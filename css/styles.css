@@ -365,3 +365,6 @@ a { color: var(--ink); }
   .tl-step:nth-child(4n)::before { display: block; }
   .tl-step:last-child::before { display: none; }
 }
+
+/* sem o traço decorativo antes dos títulos de seção */
+.eyebrow::before, .hero .eyebrow::before, .page-hero .eyebrow::before, .cta-band .eyebrow::before { display: none; }
