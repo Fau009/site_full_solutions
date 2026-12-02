@@ -336,3 +336,32 @@ a { color: var(--ink); }
 
 /* botão do menu: o estilo de link do menu não pode apagar o texto do botão */
 .nav-links .btn-primary, .nav-links .btn-primary:hover { color: var(--on-ink); background: var(--ink); }
+
+
+/* --- Planos (5) --- */
+.plans.plans-5 { grid-template-columns: repeat(6, 1fr); }
+.plans-5 .plan { grid-column: span 2; }
+.plans-5 .plan:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 920px) { .plans.plans-5 { grid-template-columns: 1fr; } .plans-5 .plan, .plans-5 .plan:nth-child(n+4) { grid-column: auto; } }
+.plan-prazo { font-weight: 700; font-size: .92rem; margin: 0 0 20px; color: var(--ink); }
+.plans-common { margin-top: 28px; padding: 22px 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted); font-size: .95rem; text-align: center; }
+.plans-common b { color: var(--ink); }
+
+/* --- Linha do tempo do processo --- */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 0; counter-reset: none; }
+.tl-step { position: relative; padding-right: 22px; }
+.tl-step::before { content: ""; position: absolute; top: 25px; left: 64px; right: 14px; height: 2px; background: var(--line); }
+.tl-step:nth-child(4n)::before { display: none; }
+.tl-dot { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; margin-bottom: 16px; }
+.tl-step:last-child .tl-dot { background: var(--surface); color: var(--ink); border: 3px solid var(--ink); }
+.tl-step h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.tl-step p { color: var(--muted); font-size: .94rem; margin: 0; }
+@media (max-width: 880px) {
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .tl-step { padding: 0 0 28px 72px; min-height: 52px; }
+  .tl-dot { position: absolute; left: 0; top: 0; margin: 0; }
+  .tl-step::before { display: block; top: 52px; bottom: 0; left: 25px; right: auto; width: 2px; height: auto; }
+  .tl-step:last-child::before, .tl-step:nth-child(4n)::before { display: none; }
+  .tl-step:nth-child(4n)::before { display: block; }
+  .tl-step:last-child::before { display: none; }
+}
