@@ -410,3 +410,6 @@ a { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   #form-contato, .sent-panel, .sent-panel * { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; }
 }
+
+/* Celular: oculta o painel do logo no topo da página inicial */
+@media (max-width: 760px) { .hero-logo { display: none; } }
