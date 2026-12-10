@@ -1,5 +1,5 @@
 /* Full Solutions — service worker (cache leve, offline básico) */
-const CACHE = 'fs-site-v11';
+const CACHE = 'fs-site-v12';
 const ASSETS = [
   './',
   './index.html',
