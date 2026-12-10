@@ -57,3 +57,22 @@
     window.addEventListener('appinstalled', function () { deferredPrompt = null; hideInstall(); });
   }
 })();
+
+/* carrossel do portfólio */
+(function () {
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var track = c.querySelector('.work'), prev = c.querySelector('.prev'), next = c.querySelector('.next');
+    if (!track) return;
+    function step() { var card = track.querySelector('.work-card'); return card ? card.getBoundingClientRect().width + 24 : 300; }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 4;
+      prev.hidden = track.scrollLeft <= 4;
+      next.hidden = track.scrollLeft >= max;
+    }
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
