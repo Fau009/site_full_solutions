@@ -413,3 +413,21 @@ a { color: var(--ink); }
 
 /* Celular: oculta o painel do logo no topo da página inicial */
 @media (max-width: 760px) { .hero-logo { display: none; } }
+
+/* v10 — centralização das estatísticas, logos do portfólio, experiência */
+.hero-logo img { width: min(100%, 360px); height: auto; image-rendering: auto; }
+.stats { align-items: start; justify-items: center; }
+.stat { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px; }
+.stat b { font-size: clamp(1.15rem, 2.1vw, 1.55rem); line-height: 1.2; white-space: nowrap; margin-bottom: 4px; }
+.stat span { text-align: center; }
+.stats-2 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.stats-2 .stat { padding: 18px 8px; border: 1px solid var(--line); border-radius: 14px; }
+@media (max-width: 420px) { .stat b { font-size: 1.05rem; white-space: normal; } }
+.work-thumb.tt-fortuny, .work-thumb.tt-coliseu { background: #fff; }
+.work-thumb.tt-clio { background: #faf6ef; }
+.work-thumb::after { display: none; }
+.work-thumb .work-logo { max-width: 62%; max-height: 62%; width: auto; height: auto; object-fit: contain; z-index: 1; }
+.work-thumb .work-logo.clio { max-height: 80%; }
+.work-thumb .work-logo.helmet { max-height: 70%; }
+.xp-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.xp-tags span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .92rem; background: var(--surface); }
