@@ -54,8 +54,9 @@
     <div class="contact-grid">
       <div class="reveal">
         <h2>Fale com a Full Solutions</h2>
-        <p class="muted">Preencha e envie — seu e-mail abre com a mensagem pronta. Ou chame direto pelos canais ao lado.</p>
+        <p class="muted">Preencha e envie — respondemos por e-mail em até 1 dia útil. Ou chame direto pelos canais ao lado.</p>
         <form id="form-contato" novalidate>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
           <div class="field">
             <label for="nome">Nome</label>
             <input id="nome" name="nome" type="text" placeholder="Seu nome" required>
@@ -88,9 +89,9 @@
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2 5 5 5"/></svg></span>
             <span><b>WhatsApp</b><span>Resposta rápida — toque para conversar</span></span>
           </a>
-          <a class="contact-item" id="mail" href="mailto:contato@fullsolutions.com.br">
+          <a class="contact-item" id="mail" href="mailto:contato@fullsolutions.net.br">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <span><b>E-mail</b><span>contato@fullsolutions.com.br</span></span>
+            <span><b>E-mail</b><span>contato@fullsolutions.net.br</span></span>
           </a>
           <div class="contact-item">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -134,20 +135,39 @@
 
 <script src="js/main.js"></script>
 <script>
-// Formulário → abre o e-mail com a mensagem pronta (sem backend; dados não passam por terceiros).
+// Formulário → envia via Web3Forms para contato@fullsolutions.net.br (a chave de acesso é pública por design).
 (function () {
-  var EMAIL_DESTINO = 'contato@fullsolutions.com.br'; // TODO: troque pelo e-mail real da Full Solutions
+  var ACCESS_KEY = '1ee0eb47-566f-478e-94f3-0ea4f2a8d06d';
   var form = document.getElementById('form-contato');
   var aviso = document.getElementById('form-aviso');
   if (!form) return;
+  var btn = form.querySelector('button[type="submit"]');
+  function msg(t) { aviso.hidden = false; aviso.textContent = t; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nome = form.nome.value.trim(), email = form.email.value.trim(), tipo = form.tipo.value, msg = form.msg.value.trim();
-    if (!nome || !email) { aviso.hidden = false; aviso.textContent = 'Preencha nome e e-mail para continuar.'; return; }
-    var assunto = 'Novo projeto — ' + nome;
-    var corpo = 'Nome: ' + nome + '\nE-mail: ' + email + '\nTipo de projeto: ' + tipo + '\n\n' + (msg || '(sem descrição)');
-    window.location.href = 'mailto:' + EMAIL_DESTINO + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
-    aviso.hidden = false; aviso.textContent = 'Abrindo seu aplicativo de e-mail com a mensagem pronta…';
+    var nome = form.nome.value.trim(), email = form.email.value.trim(), tipo = form.tipo.value, texto = form.msg.value.trim();
+    if (!nome || !email) { msg('Preencha nome e e-mail para continuar.'); return; }
+    if (form.botcheck.checked) return;
+    var original = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject: 'Novo projeto — ' + nome,
+        from_name: 'Site Full Solutions',
+        name: nome,
+        email: email,
+        tipo_de_projeto: tipo,
+        message: texto || '(sem descrição)'
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.success) { form.reset(); msg('Mensagem enviada! Retornamos por e-mail em até 1 dia útil.'); }
+      else { msg('Não foi possível enviar agora. Tente de novo ou escreva para contato@fullsolutions.net.br.'); }
+    }).catch(function () {
+      msg('Sem conexão no momento. Tente de novo ou escreva para contato@fullsolutions.net.br.');
+    }).then(function () { btn.disabled = false; btn.textContent = original; });
   });
 })();
 </script>
