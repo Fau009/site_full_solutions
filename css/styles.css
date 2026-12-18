@@ -253,7 +253,7 @@ img { max-width: 100%; display: block; }
 
 /* reveal on scroll — conteúdo SEMPRE visível; a animação só toca ao entrar na tela.
    (Nunca esconde permanentemente, mesmo se o observer não disparar ou sem JS.) */
-@keyframes fs-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fs-rise { from { transform: translateY(14px); } to { transform: none; } }
 html.js .reveal.in { animation: fs-rise .6s ease both; }
 @media (prefers-reduced-motion: reduce) { html.js .reveal.in { animation: none; } html { scroll-behavior: auto; } }
 
