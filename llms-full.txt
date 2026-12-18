@@ -1,0 +1,42 @@
+# Full Solutions (versão completa)
+
+> Full Solutions é uma empresa brasileira de criação de sites completos e personalizados, com atendimento 100% remoto para empresas de qualquer cidade do Brasil. Fazemos o site do briefing ao site no ar, sem pagamento recorrente pela implantação.
+
+Site: https://fullsolutions.net.br
+E-mail: contato@fullsolutions.net.br
+Instagram: https://www.instagram.com/thefullsolutions
+
+## Serviços
+
+Sites institucionais, lojas virtuais, landing pages, portfólios, plataformas e sistemas web sob medida, e SEO para a empresa ser encontrada no Google.
+
+## Público
+
+Pequenas e médias empresas, profissionais autônomos e negócios locais que precisam de um site profissional para receber pedidos de orçamento online.
+
+## Como trabalhamos
+
+- Escuta primeiro: o site parte da marca do cliente, não de um modelo pronto.
+- Entrega total: design, construção, domínio e publicação.
+- Transparência: o cliente acompanha cada etapa.
+- Independência: domínio, contas e acessos ficam no nome do cliente.
+
+## Quem está por trás
+
+Mais de 10 anos de experiência com plataformas de atendimento e tecnologia (Zendesk, Freshdesk, HubSpot, RD Station, apps e relatórios), incluindo trabalho com grandes multinacionais.
+
+## Projetos
+
+- Vidros Guerra (https://vidrosguerra.com.br): site institucional para vidraçaria e fábrica de espelhos em São Paulo, com catálogo de produtos, página da empresa, contato por WhatsApp e foco em SEO. Estudo de caso: https://fullsolutions.net.br/caso-vidros-guerra.html
+- Clio (https://clio.coliseunerd.com.br): plataforma com catálogo de livros e mídias, rede de leitura, listas, avaliações e jogos online multiplayer. Estudo de caso: https://fullsolutions.net.br/caso-clio.html
+- FortunyOne (https://fortunyone.com.br): plataforma de gestão financeira pessoal e familiar, da marca ao produto e à infraestrutura. Estudo de caso: https://fullsolutions.net.br/caso-fortunyone.html
+
+## Páginas do site
+
+- Início: https://fullsolutions.net.br/
+- Produto: https://fullsolutions.net.br/produto.html
+- Portfólio: https://fullsolutions.net.br/portfolio.html
+- Sobre: https://fullsolutions.net.br/sobre.html
+- Quem somos: https://fullsolutions.net.br/quem-somos.html
+- Contato: https://fullsolutions.net.br/contato.html
+- Blog: https://fullsolutions.net.br/blog.html

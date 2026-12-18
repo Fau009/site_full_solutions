@@ -457,3 +457,11 @@ a { color: var(--ink); }
 .faq-item summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
 .faq-item[open] summary::after { content: "–"; }
 .faq-item p { color: var(--muted); padding-bottom: 18px; margin: 0; }
+
+/* estudos de caso e blog */
+.prose-wrap { max-width: 780px; }
+.prose-wrap h2 { margin: 34px 0 12px; }
+.prose-wrap p, .prose-wrap li { font-size: 1.05rem; line-height: 1.75; }
+.case-link { display: inline-block; margin: 12px 0 0 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.blog-card { display: block; text-decoration: none; color: inherit; }
+.blog-card .case-link { margin-left: 0; }
