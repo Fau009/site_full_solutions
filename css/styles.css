@@ -465,3 +465,6 @@ a { color: var(--ink); }
 .case-link { display: inline-block; margin: 12px 0 0 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .blog-card { display: block; text-decoration: none; color: inherit; }
 .blog-card .case-link { margin-left: 0; }
+
+/* desempenho: conteúdo da primeira dobra não anima a partir de opacity 0 (evita NO_LCP no PageSpeed) */
+html.js .hero .reveal, html.js .page-hero .reveal { animation: none !important; opacity: 1; transform: none; }
