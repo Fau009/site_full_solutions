@@ -468,3 +468,13 @@ a { color: var(--ink); }
 
 /* desempenho: conteúdo da primeira dobra não anima a partir de opacity 0 (evita NO_LCP no PageSpeed) */
 html.js .hero .reveal, html.js .page-hero .reveal { animation: none !important; opacity: 1; transform: none; }
+
+/* aviso de cookies (LGPD) */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 640px; margin: 0 auto; background: #0c0c0c; color: #fff; border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; box-shadow: 0 10px 40px rgba(0,0,0,.35); font-size: .92rem; line-height: 1.45; }
+.cookie-banner p { margin: 0; flex: 1 1 260px; }
+.cookie-banner a { color: #fff; text-decoration: underline; }
+.cookie-actions { display: flex; gap: 8px; }
+.cookie-banner .btn { padding: 8px 16px; font-size: .9rem; }
+.cookie-banner .btn-primary { background: #fff; color: #0c0c0c; border-color: #fff; }
+.cookie-banner .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+.footer-legal { font-size: .88rem; } .footer-legal a { color: inherit; opacity: .8; }

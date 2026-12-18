@@ -75,4 +75,56 @@
     window.addEventListener('resize', update);
     update();
   });
+  // --- Consentimento de cookies (LGPD) + Google Tag Manager + eventos de lead ---
+  var GTM_ID = 'GTM-PQDNXNJM';
+  var KEY = 'fs_consent';
+  window.dataLayer = window.dataLayer || [];
+  function lerConsent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function gravarConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var gtmCarregado = false;
+  function carregarGTM() {
+    if (gtmCarregado) return; gtmCarregado = true;
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(s);
+  }
+  function evento(nome, extra) {
+    if (lerConsent() !== 'granted') return;
+    var o = { event: nome }; for (var k in (extra || {})) o[k] = extra[k];
+    window.dataLayer.push(o);
+  }
+  window.fsTrack = evento;
+  var banner = null;
+  function fecharBanner() { if (banner) { banner.remove(); banner = null; } }
+  function mostrarBanner() {
+    if (banner) return;
+    banner = document.createElement('div');
+    banner.className = 'cookie-banner'; banner.setAttribute('role', 'dialog'); banner.setAttribute('aria-label', 'Aviso de cookies');
+    banner.innerHTML = '<p>Usamos cookies de estatística (Google Analytics) para entender como o site é usado. Só ativamos se você aceitar. <a href="privacidade.html">Saiba mais</a></p>' +
+      '<div class="cookie-actions"><button type="button" class="btn btn-ghost" data-c="denied">Recusar</button><button type="button" class="btn btn-primary" data-c="granted">Aceitar</button></div>';
+    banner.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-c');
+      if (!v) return;
+      gravarConsent(v); fecharBanner();
+      if (v === 'granted') carregarGTM();
+    });
+    document.body.appendChild(banner);
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+    b.addEventListener('click', function () { mostrarBanner(); });
+  });
+  var c0 = lerConsent();
+  if (c0 === 'granted') carregarGTM(); else if (!c0) mostrarBanner();
+
+  // cliques que indicam interesse
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me') > -1) evento('whatsapp_click');
+    else if (h.indexOf('mailto:') === 0) evento('email_click');
+    else if (/(^|\/)contato\.html/.test(h)) evento('cta_contato_click', { origem: location.pathname });
+    else if (h.indexOf('instagram.com') > -1) evento('instagram_click');
+  });
 })();

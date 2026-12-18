@@ -23,14 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800&family=Josefin+Slab:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=19">
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQDNXNJM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<link rel="stylesheet" href="css/styles.css?v=20">
 </head>
 <body>
 
@@ -174,12 +167,13 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Full Solutions. Todos os direitos reservados.</span>
+      <span class="footer-legal"><a href="privacidade.html">Privacidade</a> · <button type="button" class="mini-link" data-cookie-settings>Gerenciar cookies</button></span>
       <span>Feito sob medida ✦</span>
     </div>
   </div>
 </footer>
 
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 <script>
 // Formulário → Web3Forms (chave de acesso pública por design) → contato@fullsolutions.net.br
 (function () {
@@ -290,7 +284,7 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(corpo)
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.success) mostrarSucesso();
+      if (d.success) { if (window.fsTrack) window.fsTrack('generate_lead', { tipo_de_projeto: form.tipo.value }); mostrarSucesso(); }
       else msg('Não foi possível enviar agora. Tente de novo ou escreva para contato@fullsolutions.net.br.');
     }).catch(function () {
       msg('Sem conexão no momento. Tente de novo ou escreva para contato@fullsolutions.net.br.');
