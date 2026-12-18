@@ -448,3 +448,12 @@ a { color: var(--ink); }
 .car-btn.prev { left: -14px; } .car-btn.next { right: -14px; }
 .car-btn[hidden] { display: none; }
 @media (max-width: 920px) { .car-btn.prev { left: 4px; } .car-btn.next { right: 4px; } }
+
+/* FAQ */
+.faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+.faq-item { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 20px; }
+.faq-item summary { cursor: pointer; font-weight: 700; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.4rem; line-height: 1; }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item p { color: var(--muted); padding-bottom: 18px; margin: 0; }
