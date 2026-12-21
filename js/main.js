@@ -128,3 +128,33 @@
     else if (h.indexOf('instagram.com') > -1) evento('instagram_click');
   });
 })();
+
+/* Voltar ao topo + CTA magnético (padrão Full Solutions) */
+(function () {
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Voltar ao topo (injetado em todas as páginas; não briga com elemento flutuante)
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', 'Voltar ao topo');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduz ? 'auto' : 'smooth' }); });
+  document.body.appendChild(btn);
+  var onScroll = function () { btn.classList.toggle('show', window.scrollY > 700); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // CTA magnético — só desktop com mouse e sem "reduzir movimento"
+  if (!reduz && window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+        el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+})();

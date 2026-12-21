@@ -478,3 +478,23 @@ html.js .hero .reveal, html.js .page-hero .reveal { animation: none !important; 
 .cookie-banner .btn-primary { background: #fff; color: #0c0c0c; border-color: #fff; }
 .cookie-banner .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
 .footer-legal { font-size: .88rem; } .footer-legal a { color: inherit; opacity: .8; }
+
+/* ===== Premium (padrão Full Solutions): view transitions, voltar ao topo, CTA magnético ===== */
+/* Transição suave entre páginas (progressivo; navegador sem suporte navega normal) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Voltar ao topo */
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, border-color .15s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { border-color: var(--ink); transform: translateY(-2px); }
+.to-top svg { width: 22px; height: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: opacity .2s; }
+  .to-top.show, .to-top:hover { transform: none; }
+}
+
+/* CTA magnético: o deslocamento é inline via JS (só desktop); aqui só o retorno suave */
+[data-magnetic] { will-change: transform; }
